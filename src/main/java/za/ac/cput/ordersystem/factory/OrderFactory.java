@@ -5,7 +5,6 @@ import za.ac.cput.ordersystem.domain.OnlineOrder;
 import za.ac.cput.ordersystem.util.Helper;
 
 import java.util.Date;
-import java.util.UUID;
 
 public class OrderFactory {
 
@@ -21,7 +20,7 @@ public class OrderFactory {
 
 
         return new OnlineOrder.Builder()
-                .orderId(generateOrderId())
+                .orderId(Helper.generateId("ORD-"))
                 .date(new Date())
                 .status("CREATED")
                 .deliveryAddress(deliveryAddress)
@@ -43,7 +42,7 @@ public class OrderFactory {
         }
 
         return new InStoreOrder.Builder()
-                .orderId(generateOrderId())
+                .orderId(Helper.generateId("ORD-"))
                 .date(new Date())
                 .status("PAID")
                 .immediatePayment(immediatePayment)
@@ -51,9 +50,6 @@ public class OrderFactory {
                 .build();
     }
 
-    private static String generateOrderId() {
-        return "ORD-" + UUID.randomUUID().toString();
-    }
 
 
 

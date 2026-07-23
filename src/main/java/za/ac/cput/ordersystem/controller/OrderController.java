@@ -9,6 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/order")
+@CrossOrigin(origins = "http://localhost:5173")
 public class OrderController {
     private final OrderService service;
     public OrderController(OrderService service){

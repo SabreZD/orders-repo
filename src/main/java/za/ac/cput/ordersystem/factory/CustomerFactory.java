@@ -4,8 +4,6 @@ import za.ac.cput.ordersystem.domain.Customer;
 import za.ac.cput.ordersystem.domain.Name;
 import za.ac.cput.ordersystem.util.Helper;
 
-import java.util.UUID;
-
 public class CustomerFactory {
     public static Customer createCustomer(
             String firstName,
@@ -36,14 +34,11 @@ public class CustomerFactory {
         }
 
         return new Customer.Builder()
-                .id(generateCustomerId())
+                .id(Helper.generateId("CUST-"))
                 .name(name)
                 .email(email)
                 .mobileNumber(mobileNumber)
                 .build();
     }
 
-    private static String generateCustomerId() {
-        return "CUST-" + UUID.randomUUID().toString();
-    }
 }
