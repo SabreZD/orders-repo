@@ -3,13 +3,13 @@ const ORDER_API_URL = "http://localhost:8082/api/order";
 
 export async function getOrders() {
 
-    const response = await fetch(ORDER_API_URL);
+    const response = await fetch(ORDER_API_URL); // GET http method
 
     if (!response.ok) {
         throw new Error("Failed to fetch orders");
     }
 
-    return await response.json();
+    return await response.json(); //axios
 }
 
 
@@ -27,7 +27,7 @@ export async function createOrder(order) {
 
     });
 
-    if (!response.ok) {
+    if (!response.ok) { // code 200 - OK
         throw new Error("Failed to create order");
     }
 

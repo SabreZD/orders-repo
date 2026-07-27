@@ -4,7 +4,7 @@ import OrderTable from "../components/OrderTable";
 
 function OrdersPage() {
 
-    const [orders, setOrders] = useState([]);
+    const [orders, setOrders] = useState([]); // List<Order> orders = []
 
     useEffect(() => {
 

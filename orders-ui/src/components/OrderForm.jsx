@@ -5,7 +5,7 @@ import { createOrder } from "../services/OrderService";
 function OrderForm() {
 
     // Customer state
-    const [firstName, setFirstName] = useState("");
+    const [firstName, setFirstName] = useState("your_name");
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [mobileNumber, setMobileNumber] = useState("");
@@ -36,12 +36,8 @@ function OrderForm() {
         setLoading(true);
 
         try {
-
-            // =========================================
-            // STEP 1: CREATE CUSTOMER
-            // =========================================
-
-            const customerData = {
+                //create customer
+                const customerData = {
 
                 name: {
                     firstName: firstName,
@@ -64,24 +60,14 @@ function OrderForm() {
                         "STEP 1 SUCCESS - Customer response:",
                         customer
                     );
-            // =========================================
-            // STEP 2: GET CUSTOMER ID
-            // =========================================
 
-            const customerId = customer.id;
+            const customerId = customer.id; //get the customer id
 
             console.log("Created Customer ID:", customerId);
 
-
-            // =========================================
-            // STEP 3: CREATE ORDER
-            // =========================================
-
+            // create order
             let orderData;
-
-
-            // INSTORE ORDER
-
+            //in-store order
             if (type === "instore") {
 
                 orderData = {
@@ -101,8 +87,7 @@ function OrderForm() {
 
             }
 
-            // ONLINE ORDER
-
+            // online order
             else {
 
                 orderData = {
@@ -133,10 +118,7 @@ function OrderForm() {
                 await createOrder(orderData);
 
 
-            // =========================================
-            // STEP 4: SUCCESS
-            // =========================================
-
+            // successful if no error
             setMessage(
                 `Order created successfully. ` +
                 `Customer ID: ${customerId}`
@@ -188,7 +170,7 @@ function OrderForm() {
                         First Name
                     </label>
 
-                    <br />
+{/*                     <br /> */}
 
                     <input
                         type="text"
@@ -214,7 +196,7 @@ function OrderForm() {
                         Last Name
                     </label>
 
-                    <br />
+{/*                     <br /> */}
 
                     <input
                         type="text"
@@ -324,10 +306,6 @@ function OrderForm() {
                 <br />
 
 
-                {/* ================================= */}
-                {/* INSTORE ORDER */}
-                {/* ================================= */}
-
                 {type === "instore" && (
 
                     <div>
@@ -393,12 +371,7 @@ function OrderForm() {
 
                 )}
 
-
-                {/* ================================= */}
-                {/* ONLINE ORDER */}
-                {/* ================================= */}
-
-                {type === "online" && (
+                 {type === "online" && (
 
                     <div>
 
@@ -467,10 +440,6 @@ function OrderForm() {
                 <br />
 
 
-                {/* ================================= */}
-                {/* SUBMIT */}
-                {/* ================================= */}
-
                 <button
                     type="submit"
                     disabled={loading}
@@ -486,11 +455,6 @@ function OrderForm() {
 
             </form>
 
-
-            {/* ================================= */}
-            {/* SUCCESS MESSAGE */}
-            {/* ================================= */}
-
             {message && (
 
                 <p>
@@ -498,11 +462,6 @@ function OrderForm() {
                 </p>
 
             )}
-
-
-            {/* ================================= */}
-            {/* ERROR MESSAGE */}
-            {/* ================================= */}
 
             {error && (
 
