@@ -1,6 +1,5 @@
 package za.ac.cput.ordersystem.domain;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
@@ -17,14 +16,18 @@ public class Customer {
     private Name name;
 
     private String email;
+
     private String mobileNumber;
 
-    //@JsonBackReference
     @JsonIgnore
-    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    @OneToMany(
+            mappedBy = "customer",
+            cascade = CascadeType.ALL
+    )
     private List<Order> orders = new ArrayList<>();
 
-    protected Customer() {}
+    protected Customer() {
+    }
 
     private Customer(Builder builder) {
         this.id = builder.id;
@@ -49,6 +52,7 @@ public class Customer {
         return mobileNumber;
     }
 
+    @JsonIgnore
     public List<Order> getOrders() {
         return orders;
     }
@@ -59,6 +63,7 @@ public class Customer {
     }
 
     public static class Builder {
+
         private String id;
         private Name name;
         private String email;
@@ -89,3 +94,4 @@ public class Customer {
         }
     }
 }
+

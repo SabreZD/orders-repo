@@ -1,4 +1,4 @@
-function OrderTable({ orders }) {
+function OrderTable({ orders, onUpdate, onDelete}) {
 
     return (
         <table border="1">
@@ -14,6 +14,10 @@ function OrderTable({ orders }) {
                     <th>Cashier</th>
                     <th>Payment</th>
                     <th>Date</th>
+
+                    <th>Update</th>
+                    <th>Delete</th>
+
                 </tr>
             </thead>
 
@@ -57,6 +61,24 @@ function OrderTable({ orders }) {
                         <td>
                             {new Date(order.date).toLocaleString()}
                         </td>
+
+                        <td>
+
+                           <button onClick={() => onUpdate(order)}>
+                               Update
+                           </button>
+                        </td>
+                        <td>
+                            <button onClick={() => {
+                                if (window.confirm(
+                                    "Are you sure you want to delete this order?"
+                                  )) {
+                                      onDelete(order.orderId);
+                                     }
+                                 }}>
+                                Delete
+                            </button>
+                         </td>
 
                     </tr>
                 ))}

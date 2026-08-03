@@ -117,8 +117,6 @@ function OrderForm() {
             const order =
                 await createOrder(orderData);
 
-
-            // successful if no error
             setMessage(
                 `Order created successfully. ` +
                 `Customer ID: ${customerId}`
@@ -155,12 +153,6 @@ function OrderForm() {
 
 
             <form onSubmit={handleSubmit}>
-
-
-                {/* ================================= */}
-                {/* CUSTOMER INFORMATION */}
-                {/* ================================= */}
-
                 <h3>Customer Information</h3>
 
 
@@ -169,8 +161,6 @@ function OrderForm() {
                     <label>
                         First Name
                     </label>
-
-{/*                     <br /> */}
 
                     <input
                         type="text"
@@ -195,8 +185,6 @@ function OrderForm() {
                     <label>
                         Last Name
                     </label>
-
-{/*                     <br /> */}
 
                     <input
                         type="text"
@@ -263,12 +251,6 @@ function OrderForm() {
                     />
 
                 </div>
-
-
-                {/* ================================= */}
-                {/* ORDER TYPE */}
-                {/* ================================= */}
-
                 <h3>Order Information</h3>
 
 

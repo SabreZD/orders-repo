@@ -1,35 +1,40 @@
-const ORDER_API_URL = "http://localhost:8082/api/order";
+import axios from "axios";
 
+const ORDER_API_URL = "http://localhost:8082/api/order";
 
 export async function getOrders() {
 
-    const response = await fetch(ORDER_API_URL); // GET http method
+    const response = await axios.get(ORDER_API_URL);
 
-    if (!response.ok) {
-        throw new Error("Failed to fetch orders");
-    }
-
-    return await response.json(); //axios
+    return response.data;
 }
-
 
 export async function createOrder(order) {
 
-    const response = await fetch(ORDER_API_URL, {
+    const response = await axios.post(
+        ORDER_API_URL,
+        order
+    );
 
-        method: "POST",
+    return response.data;
+}
 
-        headers: {
-            "Content-Type": "application/json"
-        },
 
-        body: JSON.stringify(order)
+export async function updateOrder(order) {
 
-    });
+    const response = await axios.put(
+        ORDER_API_URL,
+        order
+    );
 
-    if (!response.ok) { // code 200 - OK
-        throw new Error("Failed to create order");
-    }
+    return response.data;
+}
 
-    return await response.json();
+
+export async function deleteOrder(orderId) {
+
+    await axios.delete(
+        `${ORDER_API_URL}/${orderId}`
+    );
+
 }

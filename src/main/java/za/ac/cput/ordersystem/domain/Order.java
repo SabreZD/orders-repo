@@ -1,6 +1,5 @@
 package za.ac.cput.ordersystem.domain;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import jakarta.persistence.*;
@@ -13,29 +12,38 @@ import java.util.List;
 @Table(name = "orders")
 @Inheritance(strategy = InheritanceType.JOINED)
 @DiscriminatorColumn(name = "order_type")
-//@JsonTypeInfo(
-//        use = JsonTypeInfo.Id.NAME,
-//        include = JsonTypeInfo.As.PROPERTY,
-//        property = "type"
-//)
-//@JsonSubTypes({
-//        @JsonSubTypes.Type(value = InStoreOrder.class, name = "instore"),
-//        @JsonSubTypes.Type(value = OnlineOrder.class, name = "online")
-//})
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(
+                value = InStoreOrder.class,
+                name = "instore"
+        ),
+        @JsonSubTypes.Type(
+                value = OnlineOrder.class,
+                name = "online"
+        )
+})
 public abstract class Order {
 
     @Id
     private String orderId;
 
     private Date date;
+
     private String status;
 
-    @JsonManagedReference
     @ManyToOne
     @JoinColumn(name = "customer_id")
     private Customer customer;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OneToMany(
+            mappedBy = "order",
+            cascade = CascadeType.ALL
+    )
     private List<OrderItem> items = new ArrayList<>();
 
     public String getOrderId() {
@@ -58,7 +66,8 @@ public abstract class Order {
         return items;
     }
 
-    protected Order() {}
+    protected Order() {
+    }
 
     protected Order(Builder builder) {
         this.orderId = builder.orderId;
@@ -76,6 +85,7 @@ public abstract class Order {
     }
 
     public static abstract class Builder {
+
         private String orderId;
         private Date date;
         private String status;
@@ -98,3 +108,4 @@ public abstract class Order {
         public abstract Order build();
     }
 }
+
