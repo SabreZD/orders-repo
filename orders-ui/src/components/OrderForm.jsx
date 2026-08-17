@@ -5,7 +5,7 @@ import { createOrder } from "../services/OrderService";
 function OrderForm() {
 
     // Customer state
-    const [firstName, setFirstName] = useState("your_name");
+    const [firstName, setFirstName] = useState("firsname");
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [mobileNumber, setMobileNumber] = useState("");
